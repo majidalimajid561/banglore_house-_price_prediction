@@ -1,5 +1,5 @@
 // ===== Settings: change API_BASE after you deploy the backend =====
-const API_BASE = "https://banglore-house-price-prediction-gamma.vercel.app";   // no "/" at the end
+const API_BASE = "https://banglore-house-price-prediction-gamma.vercel.app/predict";   // no "/" at the end
 const REQUEST_TIMEOUT_MS = 60000;           // a sleeping server can be slow
 const ALLOW_UNKNOWN_LOCATION = false;       // true = send any typed place to the API
 const MIN_SQFT_PER_BEDROOM = 300;           // only used for a soft warning
