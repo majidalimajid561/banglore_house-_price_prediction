@@ -17,6 +17,7 @@ app.add_middleware(
     allow_origins=[
         "http://127.0.0.1:5500",
         "http://localhost:5500",
+        "https://banglorehouse-priceprediction-front.vercel.app/",
         # Add your live frontend address here after you deploy it.
         # Use the address from the browser bar, with no "/" at the end.
     ],
