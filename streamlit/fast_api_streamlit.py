@@ -33,10 +33,12 @@ if st.button("Predict_price"):
         'bath':bath,
         'location':location
     }
+    
     try:
          response=requests.post(api,json=input_data)
          if response.status_code==200:
               result=response.json()
+              
               st.success(f"prediction is {result['Price']}")
          else:
               st.error(f"API error {response.status_code} - {response.content}")

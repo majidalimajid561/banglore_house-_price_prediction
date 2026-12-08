@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bengaluru Home Price Estimator</title>
+  <meta name="description" content="A practice machine learning app that estimates the price of a Bengaluru home from its location, area, bedrooms and bathrooms.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <span class="mark">Bengaluru Home Price Estimator</span>
+    <span id="apiStatus" class="status" data-state="checking" role="status">Checking API…</span>
+  </header>
+
+  <main>
+    <h1>What is a Bengaluru home worth?</h1>
+    <p class="lead">Describe the home. A machine learning model trained on past listings estimates its price.</p>
+
+    <div class="workspace">
+      <form id="homeForm" novalidate>
+        <div class="field">
+          <label for="location">Location</label>
+          <input id="location" name="location" type="text" list="locationList" autocomplete="off" placeholder="Start typing, for example Whitefield" required>
+          <datalist id="locationList"></datalist>
+          <small class="hint" id="locationHint">Loading locations…</small>
+          <small class="error" data-for="location"></small>
+        </div>
+
+        <div class="field">
+          <label for="area_sqft">Total area in sq ft</label>
+          <input id="area_sqft" name="area_sqft" type="number" step="any" inputmode="decimal" placeholder="For example, 1200" required>
+          <small class="error" data-for="area_sqft"></small>
+        </div>
+
+        <div class="pair">
+          <div class="field">
+            <label for="bhk">Bedrooms</label>
+            <div class="stepper">
+              <button type="button" data-target="bhk" data-step="-1" aria-label="Fewer bedrooms">−</button>
+              <input id="bhk" name="bhk" type="number" min="1" max="9" step="1" value="2" inputmode="numeric" required>
+              <button type="button" data-target="bhk" data-step="1" aria-label="More bedrooms">+</button>
+            </div>
+            <small class="error" data-for="bhk"></small>
+          </div>
+          <div class="field">
+            <label for="bath">Bathrooms</label>
+            <div class="stepper">
+              <button type="button" data-target="bath" data-step="-1" aria-label="Fewer bathrooms">−</button>
+              <input id="bath" name="bath" type="number" min="0" max="9" step="1" value="2" inputmode="numeric" required>
+              <button type="button" data-target="bath" data-step="1" aria-label="More bathrooms">+</button>
+            </div>
+            <small class="error" data-for="bath"></small>
+          </div>
+        </div>
+
+        <p class="warn" id="sizeWarn" role="status"></p>
+
+        <div class="actions">
+          <button type="submit" id="estimateBtn">Estimate price</button>
+          <button type="reset" class="quiet">Clear form</button>
+        </div>
+      </form>
+
+      <section class="board" aria-label="Sketch and estimate">
+        <figure class="plan">
+          <svg id="planSvg" viewBox="0 0 420 290" role="img" aria-labelledby="planCaption"></svg>
+          <figcaption id="planCaption"></figcaption>
+        </figure>
+
+        <div class="result" id="result" data-state="empty" aria-live="polite">
+          <p class="result-label" id="resultLabel">Estimated price</p>
+          <p class="price" id="price">—</p>
+          <p class="sub" id="priceSub">Fill in the form, then select Estimate price.</p>
+        </div>
+      </section>
+    </div>
+
+    <p class="note">This is a learning project. The estimate is a pattern learned from past listings, not a valuation or an offer. One lakh is 100,000 rupees and one crore is 100 lakh.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

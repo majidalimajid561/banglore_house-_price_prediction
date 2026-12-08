@@ -1,9 +1,14 @@
 import joblib
 import pandas as pd
 import numpy as np
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+MODEL_PATH=BASE_DIR / "models" / "random_f.pkl"
+
 model=None
 try:
-    model=joblib.load('../models/random_f.pkl')
+    model=joblib.load(MODEL_PATH)
     model_version='1.0'
 except Exception as e:
     raise Exception(f"paht is not valid {e}")
